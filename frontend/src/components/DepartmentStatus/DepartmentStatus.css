@@ -1,0 +1,87 @@
+.department-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dept-status-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dept-status-btn:hover {
+  border-color: var(--dept-color);
+  box-shadow: 0 0 0 3px rgba(var(--dept-color), 0.1);
+}
+
+.dept-status-btn.completed {
+  border-color: var(--dept-color);
+  background-color: rgba(var(--dept-color), 0.05);
+}
+
+.dept-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.dept-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.dept-status-badge {
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.department-status-compact {
+  display: flex;
+  gap: 6px;
+}
+
+.dept-status-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.dept-status-dot:hover {
+  transform: scale(1.1);
+}
+
+@media (max-width: 640px) {
+  .department-status {
+    flex-direction: column;
+  }
+
+  .dept-status-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .dept-status-badge {
+    margin-left: auto;
+  }
+}

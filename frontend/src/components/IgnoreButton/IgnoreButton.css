@@ -1,0 +1,232 @@
+.ignore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ignore-btn:hover:not(:disabled) {
+  color: var(--error-color);
+  border-color: var(--error-color);
+  background-color: rgba(239, 68, 68, 0.05);
+}
+
+.ignore-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ignore-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.ignore-modal {
+  background-color: var(--card-background);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ignore-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ignore-modal-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.ignore-modal-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ignore-modal-close:hover {
+  background-color: var(--background-color);
+  color: var(--text-primary);
+}
+
+.ignore-modal-body {
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.ignore-modal-description {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.ignore-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.ignore-label .required {
+  color: var(--error-color);
+}
+
+.ignore-reason-quick {
+  margin-bottom: 16px;
+}
+
+.ignore-reason-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ignore-reason-chip {
+  padding: 6px 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  background-color: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ignore-reason-chip:hover {
+  border-color: var(--text-muted);
+  color: var(--text-primary);
+}
+
+.ignore-reason-chip.active {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+}
+
+.ignore-reason-custom {
+  margin-top: 16px;
+}
+
+.ignore-textarea {
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+  color: var(--text-primary);
+  background-color: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  resize: vertical;
+  min-height: 80px;
+  transition: all 0.2s ease;
+}
+
+.ignore-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.ignore-textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.ignore-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--background-color);
+}
+
+.ignore-modal-btn {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ignore-modal-btn.cancel {
+  color: var(--text-secondary);
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+}
+
+.ignore-modal-btn.cancel:hover:not(:disabled) {
+  background-color: var(--background-color);
+  color: var(--text-primary);
+}
+
+.ignore-modal-btn.confirm {
+  color: white;
+  background-color: var(--error-color);
+  border: 1px solid var(--error-color);
+}
+
+.ignore-modal-btn.confirm:hover:not(:disabled) {
+  background-color: #dc2626;
+}
+
+.ignore-modal-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .ignore-modal-header {
+    padding: 16px 20px;
+  }
+
+  .ignore-modal-body {
+    padding: 20px;
+  }
+
+  .ignore-modal-footer {
+    padding: 16px 20px;
+    flex-direction: column;
+  }
+
+  .ignore-modal-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
