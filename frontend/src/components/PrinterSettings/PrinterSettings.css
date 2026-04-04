@@ -1,0 +1,281 @@
+.printer-settings-loading,
+.printer-settings-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 64px 24px;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.department-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.department-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  padding: 20px;
+  text-align: center;
+}
+
+.department-card--warning {
+  border-color: var(--color-warning);
+  background-color: rgba(255, 160, 0, 0.05);
+}
+
+.department-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+
+.department-printer {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text);
+  margin: 0 0 12px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-badge--online {
+  background-color: rgba(76, 175, 80, 0.1);
+  color: var(--color-online);
+}
+
+.status-badge--offline {
+  background-color: rgba(244, 67, 54, 0.1);
+  color: var(--color-offline);
+}
+
+.status-badge--warning {
+  background-color: rgba(255, 160, 0, 0.1);
+  color: var(--color-warning);
+}
+
+.printers-section {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  padding: 24px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.section-header .btn-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.printers-empty {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--color-text-secondary);
+}
+
+.printers-table-container {
+  overflow-x: auto;
+}
+
+.printers-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.printers-table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.printers-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.printers-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cell-name {
+  font-weight: 500;
+}
+
+.cell-machine {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  width: 40px;
+  height: 22px;
+  background-color: var(--color-border);
+  border-radius: 11px;
+  position: relative;
+  transition: background-color 0.2s ease;
+}
+
+.toggle-slider::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background-color: white;
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.toggle input:checked + .toggle-slider {
+  background-color: var(--color-success);
+}
+
+.toggle input:checked + .toggle-slider::after {
+  transform: translateX(18px);
+}
+
+.toggle input:disabled + .toggle-slider {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.toggle-label {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.department-select {
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  min-width: 140px;
+  cursor: pointer;
+}
+
+.department-select:focus {
+  border-color: var(--color-primary);
+}
+
+.department-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.printers-cards {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .department-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .department-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .printers-table-container {
+    display: none;
+  }
+  
+  .printers-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .printer-card {
+    background-color: var(--color-bg);
+    border-radius: var(--radius-md);
+    padding: 16px;
+  }
+  
+  .printer-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  
+  .printer-name {
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
+  }
+  
+  .printer-machine {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    margin: 0 0 12px;
+  }
+  
+  .printer-card-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  
+  .printer-card-controls .department-select {
+    flex: 1;
+    min-width: 0;
+  }
+}
