@@ -11,6 +11,8 @@
 ---
 - **MAIN FIGMA LINK:** https://www.figma.com/design/0qssJMSoyVrLEejeEB2qwo/Liliyum-Order-Lifecycle-Management?node-id=1438-5757&p=f&t=Mz7OCAPeknFGvgNl-0
 
+**Canonical Figma index:** For `frontend/` UI, use only the **MAIN** and **COMPONENT** links in this file (per section). You can paste one **COMPONENT FIGMA LINK** at a time when working in the editor—that node is the implementation target; this document still holds the full list. Project Cursor rules (`.cursor/rules/workflow-figma-sql-agents.mdc`) align with that workflow.
+
 ## Page Structure
 
 ```

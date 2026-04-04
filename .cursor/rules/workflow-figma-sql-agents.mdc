@@ -7,9 +7,23 @@ alwaysApply: true
 
 ## Figma
 
-- When the user **@ mentions a Figma link, file, or component**, treat it as the source of truth for that UI work.
-- Prefer the **Figma MCP** (`get_design_context`, `get_screenshot`, `get_metadata` as appropriate) when a `figma.com` URL or file/node identifiers are available.
-- Map generated output to this repo’s stack and existing components; do not treat MCP output as drop-in final code.
+### Canonical links for this repo (OMA frontend)
+
+- For any work under **`frontend/`** (Order Management, Settings, shared UI), treat **[`frontend-spec.md`](frontend-spec.md)** as the **single registry** of Figma URLs (**MAIN FIGMA LINK** + per-section **COMPONENT FIGMA LINK**). **Do not substitute other Figma files or guessed node IDs** unless the user explicitly changes the spec.
+- **Small nodes, one task at a time:** When the user passes a specific URL (usually a **COMPONENT FIGMA LINK** for one section), treat **that node** as the active target for MCP (`get_design_context`, `get_screenshot`, etc.) and for visual matching—**not** the MAIN link unless they asked for full-page context. Passing component links incrementally is the intended workflow; the spec still lists every approved link in one place.
+- **File key** for those URLs: `0qssJMSoyVrLEejeEB2qwo`. Convert `node-id` query values by replacing `-` with `:` for MCP calls (e.g. `1438-5757` → `1438:5757`).
+
+### Visual fidelity (match Figma, not a generic theme)
+
+- **Goal:** The implemented UI should match the **linked frames** in `frontend-spec.md` as closely as the stack allows—typography (family, size, weight, line height), colors, spacing, radii, shadows, borders, table/header/footer chrome, button variants, icons, and responsive behavior shown in Figma.
+- Before or while changing UI, use **Figma MCP** on the **exact** URL the user supplied for that task, or—if none was supplied—the **COMPONENT FIGMA LINK** from `frontend-spec.md` for that section (fall back to **MAIN FIGMA LINK** only for whole-screen layout). Use screenshots to verify alignment after edits.
+- **Adapt to this repo’s stack** (React + plain CSS in `frontend/src`): reuse existing components where they already match Figma; otherwise update CSS/markup so the result matches the frame. MCP/React-Tailwind snippets are **reference only**—re-express the same layout and tokens in this project’s patterns.
+- If the spec lists explicit values (e.g. status hex colors, column behavior), implement those; use Figma for everything else not spelled out in prose.
+
+### @ mentions and pasted links
+
+- Any **@ mentioned** or **pasted** `figma.com` URL for the current task overrides the default; prefer **COMPONENT**-sized nodes when the user provides them.
+- If no link is given, pick the matching section in **`frontend-spec.md`** and use its **COMPONENT FIGMA LINK** (or **MAIN** if the work is file-wide chrome only).
 
 ## SQL
 
