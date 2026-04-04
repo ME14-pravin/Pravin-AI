@@ -1,0 +1,108 @@
+.department-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  min-width: 90px;
+  white-space: nowrap;
+}
+
+.department-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.department-btn--na {
+  background-color: rgba(158, 158, 158, 0.1);
+  color: var(--color-na);
+}
+
+.department-btn--pending {
+  background-color: rgba(255, 152, 0, 0.1);
+  color: var(--color-pending);
+}
+
+.department-btn--pending:hover:not(:disabled) {
+  background-color: var(--color-pending);
+  color: white;
+}
+
+.department-btn--in-progress {
+  background-color: rgba(33, 150, 243, 0.1);
+  color: var(--color-in-progress);
+}
+
+.department-btn--success {
+  background-color: rgba(76, 175, 80, 0.1);
+  color: var(--color-success);
+}
+
+.department-btn--success:hover:not(:disabled) {
+  background-color: var(--color-success);
+  color: white;
+}
+
+.department-btn--failed {
+  background-color: rgba(244, 67, 54, 0.1);
+  color: var(--color-failed);
+}
+
+.department-btn--failed:hover:not(:disabled) {
+  background-color: var(--color-failed);
+  color: white;
+}
+
+.department-btn--download {
+  background-color: rgba(25, 118, 210, 0.1);
+  color: var(--color-primary);
+  min-width: auto;
+  padding: 6px 8px;
+}
+
+.department-btn--download:hover:not(:disabled) {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.department-btn-group {
+  display: flex;
+  gap: 4px;
+}
+
+.btn-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.btn-label {
+  display: inline;
+}
+
+@media (max-width: 1024px) {
+  .department-btn {
+    min-width: 70px;
+    padding: 6px 8px;
+  }
+  
+  .btn-label {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .department-btn {
+    min-width: 40px;
+    padding: 8px;
+  }
+  
+  .btn-icon {
+    width: 16px;
+    height: 16px;
+  }
+}
