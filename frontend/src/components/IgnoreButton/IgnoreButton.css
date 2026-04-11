@@ -1,0 +1,21 @@
+.oma-ignore {
+  border-radius: 8px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.oma-ignore--on {
+  background: var(--accent-soft);
+  border-color: rgba(184, 77, 95, 0.45);
+  color: var(--accent);
+}
+
+.oma-ignore:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

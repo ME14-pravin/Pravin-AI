@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OMA Print Agent</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 0;
+        padding: 16px;
+        background: #1e1e1e;
+        color: #e8e8e8;
+      }
+      h1 {
+        font-size: 1.1rem;
+        margin: 0 0 12px;
+      }
+      .pill {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        margin-bottom: 12px;
+      }
+      .ok {
+        background: #14532d;
+        color: #bbf7d0;
+      }
+      .warn {
+        background: #713f12;
+        color: #fde68a;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        max-height: 420px;
+        overflow: auto;
+        font-size: 12px;
+      }
+      li {
+        padding: 6px 0;
+        border-bottom: 1px solid #333;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>OMA Print Agent</h1>
+    <div id="conn" class="pill warn">Connecting…</div>
+    <p style="font-size: 12px; color: #aaa">Backend: <span id="be"></span></p>
+    <h2 style="font-size: 13px">Recent jobs</h2>
+    <ul id="log"></ul>
+    <script src="renderer.js"></script>
+  </body>
+</html>

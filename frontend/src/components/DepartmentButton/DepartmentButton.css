@@ -1,0 +1,92 @@
+.dept-wrap {
+  min-width: 0;
+}
+
+.dept-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.dept-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.dept-btn--na {
+  background: #e5e7eb;
+  color: #6b7280;
+}
+
+.dept-btn--pending {
+  background: rgba(234, 88, 12, 0.15);
+  color: var(--status-pending);
+  border: 1px solid rgba(234, 88, 12, 0.35);
+}
+
+.dept-btn--progress {
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--status-progress);
+  border: 1px solid rgba(37, 99, 235, 0.35);
+}
+
+.dept-btn--success {
+  background: rgba(22, 163, 74, 0.15);
+  color: var(--status-success);
+  border: 1px solid rgba(22, 163, 74, 0.35);
+}
+
+.dept-btn--failed {
+  background: rgba(220, 38, 38, 0.12);
+  color: var(--status-failed);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.dept-btn--static {
+  cursor: default;
+}
+
+.dept-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dept-link {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.dept-link:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dept-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(37, 99, 235, 0.3);
+  border-top-color: var(--status-progress);
+  border-radius: 50%;
+  animation: dept-spin 0.7s linear infinite;
+}
+
+@keyframes dept-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

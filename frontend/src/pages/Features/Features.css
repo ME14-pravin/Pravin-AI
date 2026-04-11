@@ -1,0 +1,34 @@
+.oma-features h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.oma-features-lead {
+  color: var(--text-muted);
+  max-width: 640px;
+  margin-bottom: 1.5rem;
+}
+
+.oma-features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.oma-feature-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.oma-feature-card input {
+  width: 18px;
+  height: 18px;
+}

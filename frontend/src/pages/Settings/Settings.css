@@ -1,0 +1,25 @@
+.oma-settings h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.oma-settings-lead {
+  color: var(--text-muted);
+  max-width: 720px;
+  margin-bottom: 1.5rem;
+}
+
+.oma-settings-toast {
+  background: var(--accent-soft);
+  border: 1px solid rgba(184, 77, 95, 0.35);
+  color: var(--text);
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.oma-settings-section h2 {
+  font-size: 1.1rem;
+  margin: 0 0 1rem;
+}

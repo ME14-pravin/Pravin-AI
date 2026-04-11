@@ -1,0 +1,97 @@
+.oma-table-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: auto;
+  box-shadow: var(--shadow);
+}
+
+.oma-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.oma-table th,
+.oma-table td {
+  padding: 0.75rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+.oma-table th {
+  background: #faf7f4;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.oma-cell-order {
+  font-weight: 600;
+}
+
+.oma-badge {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-size: 0.65rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.oma-delivery {
+  font-size: 0.8rem;
+}
+
+.oma-delivery-slot {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.oma-nowrap {
+  white-space: nowrap;
+}
+
+.oma-empty {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.oma-btn {
+  border-radius: 8px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.oma-btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.oma-btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.oma-btn-ghost:hover {
+  background: var(--bg-page);
+}
+
+@media (max-width: 1100px) {
+  .oma-table {
+    font-size: 0.78rem;
+  }
+
+  .oma-table th,
+  .oma-table td {
+    padding: 0.5rem 0.4rem;
+  }
+}

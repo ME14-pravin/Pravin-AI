@@ -1,0 +1,46 @@
+:root {
+  --bg-page: #f6f3ef;
+  --bg-card: #ffffff;
+  --bg-sidebar: #2c2622;
+  --text: #1f1a17;
+  --text-muted: #6b635e;
+  --border: #e8e1da;
+  --accent: #b84d5f;
+  --accent-soft: rgba(184, 77, 95, 0.12);
+  --tab-active: #b84d5f;
+  --status-na: #9ca3af;
+  --status-pending: #ea580c;
+  --status-progress: #2563eb;
+  --status-success: #16a34a;
+  --status-failed: #dc2626;
+  --radius: 10px;
+  --shadow: 0 4px 24px rgba(44, 38, 34, 0.08);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg-page);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-page);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+}
+
+input,
+select {
+  font-family: inherit;
+}
