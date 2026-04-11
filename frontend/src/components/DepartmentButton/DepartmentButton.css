@@ -1,0 +1,60 @@
+.oma-dept {
+  border: 1px solid var(--oma-border);
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  min-width: 120px;
+  background: #fff;
+}
+
+.oma-dept__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--oma-muted);
+}
+
+.oma-dept__status {
+  font-size: 0.8rem;
+  margin: 0.2rem 0 0.4rem;
+  font-weight: 600;
+}
+
+.oma-dept--na .oma-dept__status {
+  color: var(--oma-na);
+}
+.oma-dept--pending .oma-dept__status {
+  color: var(--oma-pending);
+}
+.oma-dept--progress .oma-dept__status {
+  color: var(--oma-progress);
+}
+.oma-dept--success .oma-dept__status {
+  color: var(--oma-success);
+}
+.oma-dept--failed .oma-dept__status {
+  color: var(--oma-failed);
+}
+
+.oma-dept__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.oma-dept__btn {
+  border: 1px solid var(--oma-border);
+  background: #fff;
+  border-radius: 6px;
+  padding: 0.25rem 0.45rem;
+  font-size: 0.75rem;
+}
+
+.oma-dept__btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.oma-dept__btn--ghost {
+  background: transparent;
+}

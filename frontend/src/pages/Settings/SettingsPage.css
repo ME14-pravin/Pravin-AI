@@ -1,0 +1,82 @@
+.settings__intro {
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.settings__intro h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+}
+
+.settings__intro p {
+  margin: 0;
+  color: var(--oma-muted);
+  font-size: 0.9rem;
+}
+
+.settings__error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+}
+
+.settings__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.75rem;
+}
+
+.settings__card {
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.settings__name {
+  font-weight: 600;
+}
+
+.settings__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--oma-muted);
+}
+
+.settings__dot--online {
+  color: var(--oma-success);
+}
+.settings__dot--offline {
+  color: var(--oma-failed);
+}
+
+.settings__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--oma-muted);
+}
+
+.settings__field select {
+  padding: 0.45rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--oma-border);
+  font: inherit;
+}
+
+.settings__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.settings__empty {
+  color: var(--oma-muted);
+}

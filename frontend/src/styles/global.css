@@ -1,0 +1,47 @@
+:root {
+  --oma-bg: #f1f1f1;
+  --oma-surface: #ffffff;
+  --oma-border: #e2e2e2;
+  --oma-text: #1a1a1a;
+  --oma-muted: #6b6b6b;
+  --oma-accent: #2563eb;
+  --oma-na: #9ca3af;
+  --oma-pending: #f97316;
+  --oma-progress: #3b82f6;
+  --oma-success: #22c55e;
+  --oma-failed: #ef4444;
+  --oma-radius: 10px;
+  --oma-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  font-family:
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--oma-bg);
+  color: var(--oma-text);
+  min-height: 100vh;
+}
+
+a {
+  color: var(--oma-accent);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.oma-surface {
+  background: var(--oma-surface);
+  border-radius: var(--oma-radius);
+  box-shadow: var(--oma-shadow);
+  border: 1px solid var(--oma-border);
+}

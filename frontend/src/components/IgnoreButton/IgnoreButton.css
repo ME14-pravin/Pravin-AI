@@ -1,0 +1,17 @@
+.ignore-btn {
+  border-radius: 8px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+  border: 1px solid var(--oma-border);
+  background: #fff;
+}
+
+.ignore-btn--on {
+  border-color: var(--oma-failed);
+  color: var(--oma-failed);
+}
+
+.ignore-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
