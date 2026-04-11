@@ -1,51 +1,70 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { useCallback, useState } from 'react';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Box, Button, LegacyStack, Page, Popover, ActionList } from '@shopify/polaris';
+import { ProfileMinor } from '@shopify/polaris-icons';
 
-const tabs = [
-  { to: '/', label: 'All orders', end: true },
-  { to: '/attention-required', label: 'Attention required' },
-  { to: '/features', label: 'Enable/disable features' },
-  { to: '/configuration', label: 'Configuration' },
+const NAV = [
+  { path: '/', label: 'All orders' },
+  { path: '/attention-required', label: 'Attention required' },
+  { path: '/features', label: 'Enable/disable features' },
+  { path: '/configuration', label: 'Configuration' },
 ];
 
 export default function Layout() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+
+  const toggleUserMenu = useCallback(() => setUserMenuOpen((o) => !o), []);
+
   return (
-    <div className="oma-page" style={{ display: 'flex', minHeight: '100vh' }}>
-      <aside
-        style={{
-          width: 280,
-          maxWidth: '100%',
-          background: 'var(--oma-sidebar)',
-          borderRight: '1px solid var(--oma-border)',
-          padding: '24px 16px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 8,
-        }}
+    <Box minHeight="100vh" background="bg">
+      <Box
+        background="bg-surface"
+        paddingBlockStart="400"
+        paddingBlockEnd="400"
+        paddingInlineStart="500"
+        paddingInlineEnd="500"
+        borderBlockEndWidth="025"
+        borderColor="border"
       >
-        <div style={{ padding: '8px 12px 20px', fontWeight: 700, fontSize: 18 }}>Liliyum OLM</div>
-        <nav style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          {tabs.map((t) => (
-            <NavLink
-              key={t.to}
-              to={t.to}
-              end={t.end}
-              style={({ isActive }) => ({
-                padding: '12px 14px',
-                borderRadius: 8,
-                fontWeight: isActive ? 600 : 500,
-                background: isActive ? '#eef2ff' : 'transparent',
-                color: isActive ? '#1e3a8a' : 'var(--oma-text)',
-                border: isActive ? '1px solid #c7d2fe' : '1px solid transparent',
-              })}
-            >
-              {t.label}
-            </NavLink>
-          ))}
-        </nav>
-      </aside>
-      <main style={{ flex: 1, padding: '24px', background: 'var(--oma-bg)', overflow: 'auto' }}>
+        <LegacyStack distribution="equalSpacing" alignment="center">
+          <LegacyStack.Item fill>
+            <LegacyStack spacing="tight" wrap={false}>
+              {NAV.map(({ path, label }) => (
+                <Button key={path} outline pressed={pathname === path} onClick={() => navigate(path)}>
+                  {label}
+                </Button>
+              ))}
+            </LegacyStack>
+          </LegacyStack.Item>
+          <Popover
+            active={userMenuOpen}
+            activator={
+              <Button onClick={toggleUserMenu} outline icon={ProfileMinor} accessibilityLabel="User menu" />
+            }
+            autofocusTarget="first-node"
+            onClose={toggleUserMenu}
+          >
+            <ActionList
+              items={[
+                {
+                  content: 'Account',
+                  onAction: () => setUserMenuOpen(false),
+                },
+                {
+                  content: 'Log out',
+                  onAction: () => setUserMenuOpen(false),
+                },
+              ]}
+            />
+          </Popover>
+        </LegacyStack>
+      </Box>
+
+      <Page title="Order management automation" fullWidth divider>
         <Outlet />
-      </main>
-    </div>
+      </Page>
+    </Box>
   );
 }

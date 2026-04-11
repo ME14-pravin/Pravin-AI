@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Card, LegacyStack, Checkbox, Text } from '@shopify/polaris';
 
 const STORAGE_KEYS = {
   realtime: 'oma_feature_realtime',
@@ -28,25 +29,17 @@ export default function FeaturesPage() {
   };
 
   return (
-    <div>
-      <h1 style={{ margin: '0 0 16px', fontSize: 26 }}>Enable / disable features</h1>
-      <p style={{ color: 'var(--oma-muted)', marginTop: 0 }}>
-        Local UI preferences (stored in this browser). Wire to backend toggles here when APIs are available.
-      </p>
-      <div className="oma-card" style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 12, maxWidth: 520 }}>
-        <label style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center' }}>
-          <span>Live status updates</span>
-          <input type="checkbox" checked={flags.realtime} onChange={() => toggle('realtime')} />
-        </label>
-        <label style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center' }}>
-          <span>Sound alerts</span>
-          <input type="checkbox" checked={flags.sound} onChange={() => toggle('sound')} />
-        </label>
-        <label style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center' }}>
-          <span>Compact table</span>
-          <input type="checkbox" checked={flags.compact} onChange={() => toggle('compact')} />
-        </label>
-      </div>
-    </div>
+    <LegacyStack vertical>
+      <Text as="p" tone="subdued">
+        Local UI preferences stored in this browser.
+      </Text>
+      <Card>
+        <LegacyStack vertical>
+          <Checkbox label="Live status updates" checked={flags.realtime} onChange={() => toggle('realtime')} />
+          <Checkbox label="Sound alerts" checked={flags.sound} onChange={() => toggle('sound')} />
+          <Checkbox label="Compact table" checked={flags.compact} onChange={() => toggle('compact')} />
+        </LegacyStack>
+      </Card>
+    </LegacyStack>
   );
 }
