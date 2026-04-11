@@ -3,6 +3,7 @@ const { io } = require('socket.io-client');
 function connectElectronSocket({ backendUrl, machineId, onPrintJob, onCancelJob }) {
   const pendingStatus = [];
   let socket = null;
+  let lastPrinterPayload = null;
 
   function flushPending() {
     while (pendingStatus.length && socket && socket.connected) {
@@ -21,6 +22,9 @@ function connectElectronSocket({ backendUrl, machineId, onPrintJob, onCancelJob 
 
   socket.on('connect', () => {
     flushPending();
+    if (lastPrinterPayload && socket.connected) {
+      socket.emit('printer_sync', lastPrinterPayload);
+    }
   });
 
   socket.on('print_job', (job) => {
@@ -44,9 +48,9 @@ function connectElectronSocket({ backendUrl, machineId, onPrintJob, onCancelJob 
   });
 
   async function syncPrinters(printers) {
-    const body = { machine_id: machineId, printers };
+    lastPrinterPayload = { machine_id: machineId, printers };
     if (socket && socket.connected) {
-      socket.emit('printer_sync', body);
+      socket.emit('printer_sync', lastPrinterPayload);
     }
   }
 
