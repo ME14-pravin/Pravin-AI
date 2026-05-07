@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .cursor/hooks/block-default-git.ps1",
+        "matcher": "^\\s*git(\\s|$)",
+        "timeout": 10,
+        "failClosed": true
+      }
+    ]
+  }
+}
